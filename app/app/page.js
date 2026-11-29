@@ -1,4 +1,6 @@
+"use client";
 
+import { useState } from "react";
 import styles from "./page.module.css";
 
 const steps = [
@@ -30,6 +32,44 @@ const steps = [
 ];
 
 export default function Home() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+const [feedback, setFeedback] = useState("");
+
+async function handleSubmit(event) {
+  event.preventDefault();
+
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+
+  setIsSubmitting(true);
+  setFeedback("");
+
+  try {
+    const response = await fetch("/api/leads", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: formData.get("name"),
+        email: formData.get("email"),
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Não foi possível realizar o cadastro.");
+    }
+
+    setFeedback("Cadastro realizado com sucesso! Seu contato foi registrado.");
+    form.reset();
+  } catch (error) {
+    setFeedback(error.message || "Erro ao realizar cadastro. Tente novamente.");
+  } finally {
+    setIsSubmitting(false);
+  }
+}
   return (
     <main className={styles.main}>
       <header className={styles.header}>
@@ -223,20 +263,37 @@ export default function Home() {
           <h3>Seu próximo passo começa aqui.</h3>
           <p>Cadastre-se para receber seu material gratuito.</p>
 
-          <form className={styles.form}>
-            <label htmlFor="name">Seu nome</label>
-            <input id="name" name="name" type="text" placeholder="Digite seu nome" required />
+          <form className={styles.form} onSubmit={handleSubmit}>
+  <label htmlFor="name">Seu nome</label>
+  <input
+    id="name"
+    name="name"
+    type="text"
+    placeholder="Digite seu nome"
+    required
+    minLength={2}
+    maxLength={100}
+  />
 
-            <label htmlFor="email">Seu melhor e-mail</label>
-            <input id="email" name="email" type="email" placeholder="voce@email.com" required />
+  <label htmlFor="email">Seu melhor e-mail</label>
+  <input
+    id="email"
+    name="email"
+    type="email"
+    placeholder="voce@email.com"
+    required
+    maxLength={254}
+  />
 
-            <button type="button" disabled>
-              CADASTRO EM PREPARAÇÃO
-            </button>
-            <small>
-              O formulário será conectado ao envio automático de e-mail na próxima etapa.
-            </small>
-          </form>
+  <button type="submit" disabled={isSubmitting}>
+    {isSubmitting ? "ENVIANDO..." : "QUERO RECEBER MEU GUIA"}
+  </button>
+
+  <small aria-live="polite">
+    {feedback ||
+      "Preencha seus dados para solicitar gratuitamente o material."}
+  </small>
+</form>
         </div>
       </section>
 

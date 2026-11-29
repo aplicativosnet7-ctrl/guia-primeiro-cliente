@@ -1,0 +1,7 @@
+
+# Credenciais locais
+.dev.vars*
+!.dev.vars.example
+
+# Backups locais
+backups/
