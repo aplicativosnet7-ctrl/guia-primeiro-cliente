@@ -660,6 +660,9 @@
   font-weight: 800;
   font-size: 11px;
   letter-spacing: 1px;
+  cursor: pointer;
+}
+.form button:disabled {
   cursor: not-allowed;
 }
 
@@ -668,6 +671,41 @@
   font-size: 11px;
   line-height: 1.6;
   text-align: center;
+}
+.successMessage {
+  margin-top: 25px;
+  padding: 28px 20px;
+  text-align: center;
+  background: #f7f5ef;
+  border: 1px solid #e7dfd0;
+  border-radius: 6px;
+}
+
+.successIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: #e5efe5;
+  color: #397447;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.successMessage h3 {
+  color: var(--navy);
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.successMessage p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
 }
 
 .faq {

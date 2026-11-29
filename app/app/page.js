@@ -34,6 +34,7 @@ const steps = [
 export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 const [feedback, setFeedback] = useState("");
+const [isSuccess, setIsSuccess] = useState(false);
 
 async function handleSubmit(event) {
   event.preventDefault();
@@ -62,7 +63,7 @@ async function handleSubmit(event) {
       throw new Error(result.error || "Não foi possível realizar o cadastro.");
     }
 
-    setFeedback("Cadastro realizado com sucesso! Seu contato foi registrado.");
+setIsSuccess(true);
     form.reset();
   } catch (error) {
     setFeedback(error.message || "Erro ao realizar cadastro. Tente novamente.");
@@ -263,7 +264,8 @@ async function handleSubmit(event) {
           <h3>Seu próximo passo começa aqui.</h3>
           <p>Cadastre-se para receber seu material gratuito.</p>
 
-          <form className={styles.form} onSubmit={handleSubmit}>
+{!isSuccess ? (
+  <form className={styles.form} onSubmit={handleSubmit}>
   <label htmlFor="name">Seu nome</label>
   <input
     id="name"
@@ -294,6 +296,13 @@ async function handleSubmit(event) {
       "Preencha seus dados para solicitar gratuitamente o material."}
   </small>
 </form>
+) : (
+  <div className={styles.successMessage} role="status" aria-live="polite">
+    <span className={styles.successIcon}>✓</span>
+    <h3>SEU GUIA FOI ENVIADO PARA O E-MAIL INFORMADO.</h3>
+    <p>ABRA SUA CAIXA DE ENTRADA E FAÇA O DOWNLOAD DO MATERIAL.</p>
+  </div>
+)}
         </div>
       </section>
 
