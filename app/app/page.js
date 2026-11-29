@@ -60,11 +60,19 @@ async function handleSubmit(event) {
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(result.error || "Não foi possível realizar o cadastro.");
-    }
+  throw new Error(result.error || "Não foi possível realizar o cadastro.");
+}
+
+// Registra o Lead somente após cadastro confirmado e consentimento.
+if (
+  localStorage.getItem("walesson-cookie-consent") === "accepted" &&
+  typeof window.fbq === "function"
+) {
+  window.fbq("track", "Lead");
+}
 
 setIsSuccess(true);
-    form.reset();
+form.reset();
   } catch (error) {
     setFeedback(error.message || "Erro ao realizar cadastro. Tente novamente.");
   } finally {

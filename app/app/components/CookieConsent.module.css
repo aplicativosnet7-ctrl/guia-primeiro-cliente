@@ -1,0 +1,66 @@
+
+.banner {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 9999;
+  width: min(440px, calc(100% - 40px));
+  padding: 22px;
+  background: #ffffff;
+  color: #202020;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.16);
+}
+
+.content strong {
+  display: block;
+  margin-bottom: 9px;
+  font-size: 17px;
+}
+
+.content p {
+  margin: 0;
+  color: #555555;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.actions button {
+  flex: 1;
+  padding: 11px 16px;
+  border: 1px solid #202020;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.actions button:first-child {
+  background: #202020;
+  color: #ffffff;
+}
+
+.actions button:last-child {
+  background: #ffffff;
+  color: #202020;
+}
+
+.actions button:hover {
+  opacity: 0.85;
+}
+
+@media (max-width: 480px) {
+  .banner {
+    bottom: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    padding: 18px;
+  }
+}
