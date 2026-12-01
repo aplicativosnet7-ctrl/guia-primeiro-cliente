@@ -22,6 +22,7 @@ export async function POST(request) {
 
     const name = String(body.name || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
+    const marketingConsent = body.marketing_consent === true;
 
     if (name.length < 2 || name.length > 100) {
       return Response.json(
@@ -69,12 +70,19 @@ export async function POST(request) {
           ...supabaseHeaders,
           Prefer: "return=minimal",
         },
-        body: JSON.stringify({
-          name,
-          email,
-          source: "guia-primeiro-cliente",
-          delivery_status: "pending",
-        }),
+      body: JSON.stringify({
+  name,
+  email,
+  source: "guia-primeiro-cliente",
+  delivery_status: "pending",
+  marketing_consent: marketingConsent,
+  marketing_consent_at: marketingConsent
+    ? new Date().toISOString()
+    : null,
+  marketing_consent_source: marketingConsent
+    ? "formulario-guia-primeiro-cliente"
+    : null,
+}),
       }
     );
 

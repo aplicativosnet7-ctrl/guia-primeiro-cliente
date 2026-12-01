@@ -860,3 +860,33 @@
     text-align: center;
   }
 }
+
+/* Consentimento de e-mail marketing */
+.consentLabel {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #52636a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.form .consentLabel input {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  margin: 2px 0 0;
+}
+
+.consentLabel span {
+  flex: 1;
+  min-width: 0;
+}

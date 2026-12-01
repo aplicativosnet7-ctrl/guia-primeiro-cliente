@@ -35,6 +35,7 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 const [feedback, setFeedback] = useState("");
 const [isSuccess, setIsSuccess] = useState(false);
+const [marketingConsent, setMarketingConsent] = useState(false);
 
 async function handleSubmit(event) {
   event.preventDefault();
@@ -52,9 +53,10 @@ async function handleSubmit(event) {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        name: formData.get("name"),
-        email: formData.get("email"),
-      }),
+  name: formData.get("name"),
+  email: formData.get("email"),
+  marketing_consent: marketingConsent,
+}),
     });
 
     const result = await response.json();
@@ -119,7 +121,7 @@ form.reset();
           </div>
         </div>
 
-        
+
 
         <div className={styles.bookArea}>
           <div className={styles.bookGlow}></div>
@@ -192,8 +194,8 @@ form.reset();
             </div>
           </div>
 
-    
-          
+
+
 
           <span className={styles.bookCaption}>
             SEU PRIMEIRO PASSO COMEÇA AQUI
@@ -241,7 +243,7 @@ form.reset();
         </p>
       </section>
 
-            
+
       <section className={styles.audience}>
         <div>
           <span className={styles.sectionLabel}>ESTE GUIA É PARA VOCÊ</span>
@@ -285,20 +287,31 @@ form.reset();
     maxLength={100}
   />
 
-  <label htmlFor="email">Seu melhor e-mail</label>
+<label htmlFor="email">Seu melhor e-mail</label>
+<input
+  id="email"
+  name="email"
+  type="email"
+  placeholder="voce@email.com"
+  required
+  maxLength={254}
+/>
+
+<label className={styles.consentLabel}>
   <input
-    id="email"
-    name="email"
-    type="email"
-    placeholder="voce@email.com"
-    required
-    maxLength={254}
+    type="checkbox"
+    checked={marketingConsent}
+    onChange={(event) => setMarketingConsent(event.target.checked)}
   />
-
-  <button type="submit" disabled={isSubmitting}>
-    {isSubmitting ? "ENVIANDO..." : "QUERO RECEBER MEU GUIA"}
+  <span>
+    Quero receber por e-mail conteúdos, dicas e novidades sobre gestão
+    de negócios locais. Sei que posso cancelar minha inscrição a
+    qualquer momento.
+  </span>
+</label>
+<button type="submit" disabled={isSubmitting}>
+  {isSubmitting ? "ENVIANDO..." : "QUERO RECEBER MEU GUIA"}
   </button>
-
   <small aria-live="polite">
     {feedback ||
       "Preencha seus dados para solicitar gratuitamente o material."}
@@ -317,12 +330,10 @@ form.reset();
       <section className={styles.faq}>
         <span className={styles.sectionLabel}>AINDA TEM DÚVIDAS?</span>
         <h2>Perguntas frequentes</h2>
-
         <details>
           <summary>O e-book é realmente gratuito?</summary>
           <p>Sim. O guia será disponibilizado gratuitamente, sem cobrança pelo acesso.</p>
         </details>
-
         <details>
           <summary>Preciso ter experiência em marketing digital?</summary>
           <p>Não. O material foi desenvolvido para quem está dando os primeiros passos.</p>
@@ -332,13 +343,11 @@ form.reset();
           <summary>O guia garante que vou conquistar meu primeiro cliente?</summary>
           <p>Não há garantia de resultados. O material apresenta orientações e um processo para ajudar você a começar.</p>
         </details>
-
         <details>
           <summary>Como vou receber o material?</summary>
           <p>Após a conclusão do cadastro, você receberá um e-mail com o link para acessar a página de download.</p>
         </details>
       </section>
-
       <footer className={styles.footer}>
         <a href="https://walesson.com.br" className={styles.footerBrand}>
           FORMAÇÃO GESTOR LOCAL

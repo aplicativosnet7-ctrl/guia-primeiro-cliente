@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Guia Gratuito | Do Zero ao Primeiro Cliente",
+  title: "Painel Administrativo | Formação Gestor Local",
   description:
-    "Aprenda os primeiros passos para conquistar seu primeiro cliente e começar no marketing digital para negócios locais.",
+    "Painel Administrativo",
 };
 
 export default function RootLayout({ children }) {
